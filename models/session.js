@@ -71,10 +71,10 @@ async function renew(sessionId) {
 }
 
 async function expireById(sessionId) {
-  const expiredSessionObject = runUpdateQuery(sessionId);
+  const expiredSessionObject = await runUpdateQuery(sessionId);
   return expiredSessionObject;
 
-  async function runUpdateQuery(sessionId, expiresAt) {
+  async function runUpdateQuery(sessionId) {
     const results = await database.query({
       text: `UPDATE sessions 
                 SET expires_at = expires_at - interval '1 year',
